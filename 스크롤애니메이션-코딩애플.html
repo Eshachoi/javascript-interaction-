@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>스크롤애니메이션-코딩애플</title>
+    <style>
+    body {
+        background: #000;
+        height: 6000px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+    .box {
+        margin-top: 1000px;
+        color: #fff;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 0.6s ease, transform 0.8s ease;
+        transform: rotate(-720deg);
+    }
+    .box h1 {
+        font-size: 100px;
+        margin: 0;
+    }
+    </style>
+</head>
+<body>
+    <div class="box"><h1>Apple released new phones</h1></div>
+    <div class="box"><h1>Apple iPhone 17.</h1></div>
+    <div class="box"><h1>It offers an almost Pro-like iPhone experience!</h1></div>
+    <div class="box"><img src="iphone17.webp" alt="" style="max-width:60%; display:block; margin:0 auto;"></div>
+
+<script>
+    // IntersectionObserver의 콜백은 entries 매개변수를 받아야 합니다.
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            const el = entry.target;
+            if (entry.isIntersecting) {
+                // 화면에 보일 때: 불투명하게 하고 회전 원래 상태(0deg)로
+                el.style.opacity = '1';
+                el.style.transform = 'rotate(0deg)';
+            } else {
+                // 화면에서 사라질 때: 다시 숨기고 -720deg로 회전시켜 재진입 시 애니메이션 발생
+                el.style.opacity = '0';
+                el.style.transform = 'rotate(-720deg)';
+            }
+        });
+    }, {
+        threshold: 0.25 // 요소의 25%가 보일 때 감지 (원하면 조정 가능)
+    });
+
+    // 모든 .box 요소를 관찰
+    document.querySelectorAll('.box').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+
